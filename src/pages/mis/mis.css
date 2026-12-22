@@ -1,0 +1,216 @@
+/* ======================================================== MIS =====
+ * Gaya khusus halaman Pusat MIS. Token warna diambil dari index.css.
+ */
+
+.mis-filter { padding: 14px 16px; }
+
+.mis-periode {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 4px;
+  background: var(--brand-softer);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.mis-periode button {
+  border: 0;
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.mis-periode button.aktif { background: var(--brand); color: #fff; }
+
+.mis-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.mis-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mis-tab:hover { background: var(--brand-softer); }
+.mis-tab.aktif { background: var(--brand-soft); color: var(--brand-dark); }
+
+.mis-hitung {
+  background: var(--red);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 11px;
+  padding: 1px 7px;
+}
+
+.mis-periode-label { color: var(--ink); }
+
+.delta.flat { background: #f1f2f4; color: #55616e; }
+
+.badge-ungu { background: var(--purple-soft); color: var(--purple); }
+.badge-biru { background: var(--blue-soft); color: var(--blue); }
+
+/* pencapaian target di kartu KPI */
+.mis-capaian { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.mis-capaian .progress { height: 6px; }
+.mis-capaian-tercapai { color: var(--green); font-weight: 700; }
+.mis-capaian-mendekati { color: var(--amber); font-weight: 700; }
+.mis-capaian-jauh { color: var(--red); font-weight: 700; }
+.mis-progress-tercapai span { background: var(--green); }
+.mis-progress-mendekati span { background: var(--amber); }
+.mis-progress-jauh span { background: var(--red); }
+
+/* tombol status umum di tab eksekutif */
+.mis-status {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mis-status-kritis { background: var(--red-soft); color: #991b1b; }
+.mis-status-perhatian { background: var(--amber-soft); color: #92400e; }
+.mis-status-aman { background: var(--green-soft); color: #14532d; }
+
+/* grafik tren */
+.mis-chart svg { display: block; overflow: visible; }
+.mis-grid { stroke: var(--line); stroke-width: 1; }
+.mis-axis { font-size: 11px; fill: var(--muted); }
+.mis-batang { fill: #fbc9ab; transition: fill 0.15s; }
+.mis-batang.aktif { fill: var(--brand); }
+.mis-garis { stroke: var(--brand-dark); stroke-width: 2.5; stroke-linejoin: round; }
+
+.mis-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  color: var(--ink-2);
+}
+
+.mis-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+.mis-swatch.batang { background: #fbc9ab; }
+.mis-swatch.garis { background: var(--brand-dark); height: 3px; vertical-align: 3px; }
+
+/* segmen pelanggan */
+.mis-segmen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.mis-segmen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mis-segmen:hover { border-color: var(--brand); }
+.mis-segmen.aktif {
+  border-color: var(--brand);
+  background: var(--brand-softer);
+  box-shadow: 0 0 0 3px rgba(242, 98, 42, 0.12);
+}
+.mis-segmen-ikon { font-size: 20px; }
+
+/* laporan pengecualian */
+.mis-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 20px 22px;
+  border-radius: var(--radius);
+}
+.mis-banner.kritis { background: var(--red-soft); color: #7f1d1d; }
+.mis-banner.perhatian { background: var(--amber-soft); color: #78350f; }
+.mis-banner.aman { background: var(--green-soft); color: #14532d; }
+.mis-banner-judul { font-size: 22px; font-weight: 800; margin-top: 4px; }
+.mis-banner-judul::first-letter { text-transform: uppercase; }
+
+.mis-alert {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+.mis-alert.kritis { border-left-color: var(--red); }
+.mis-alert.perhatian { border-left-color: var(--amber); }
+.mis-alert h3 { font-size: 16px; }
+
+.mis-alert-mini { border-left: 3px solid var(--blue); padding: 4px 0 4px 12px; }
+.mis-alert-mini.kritis { border-left-color: var(--red); }
+.mis-alert-mini.perhatian { border-left-color: var(--amber); }
+
+.mis-tingkat {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+.mis-tingkat.kritis { background: var(--red-soft); color: var(--red); }
+.mis-tingkat.perhatian { background: var(--amber-soft); color: var(--amber); }
+
+.mis-saran {
+  background: var(--brand-softer);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  color: var(--ink-2);
+}
+
+.mis-angka-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .mis-periode { border-radius: var(--radius-sm); }
+  .mis-banner-judul { font-size: 18px; }
+}

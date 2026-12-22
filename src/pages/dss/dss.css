@@ -1,0 +1,393 @@
+/* =====================================================================
+   Pusat DSS
+
+   Dibuat berdiri sendiri, tidak memakai kelas mis-*, supaya halaman DSS
+   tetap utuh walau dibuka langsung tanpa pernah mampir ke halaman MIS.
+   ===================================================================== */
+
+/* ------------------------------------------------------------- tab */
+
+.dss-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.dss-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.dss-tab:hover { background: var(--brand-softer); }
+
+.dss-tab.aktif {
+  background: var(--brand);
+  color: #fff;
+}
+
+.dss-hitung {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dss-tab.aktif .dss-hitung { background: rgba(255, 255, 255, 0.28); }
+
+/* --------------------------------------------- penjelasan model */
+
+/* Tiap laporan DSS menjelaskan modelnya sendiri, karena angkanya hasil
+   perkiraan dan pembaca berhak tahu dari mana asalnya. */
+.dss-model {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  background: var(--brand-softer);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.dss-model-ikon { font-size: 18px; line-height: 1.4; }
+.dss-model b { color: var(--ink); }
+
+/* ------------------------------------------------------ tindakan */
+
+.dss-tindakan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.dss-tindakan.kritis { border-left-color: var(--red); background: #fffafa; }
+.dss-tindakan.perhatian { border-left-color: var(--amber); background: #fffdf8; }
+.dss-tindakan.info { border-left-color: var(--blue); background: #fafcff; }
+
+.dss-tindakan-judul {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.dss-langkah {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  background: var(--brand-soft);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  line-height: 1.7;
+  font-weight: 600;
+  color: var(--brand-dark);
+}
+
+/* --------------------------------------------------------- grafik */
+
+.dss-chart {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.dss-chart svg { display: block; width: 100%; height: auto; }
+
+.dss-legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dss-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dss-swatch {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  flex: none;
+}
+
+.dss-swatch.putus {
+  background: repeating-linear-gradient(
+    90deg, currentColor 0 4px, transparent 4px 8px
+  );
+  height: 3px;
+}
+
+/* ---------------------------------------------------- tingkat stok */
+
+.dss-tingkat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dss-tingkat.kritis { background: var(--red-soft); color: var(--red); }
+.dss-tingkat.segera { background: var(--amber-soft); color: var(--amber); }
+.dss-tingkat.aman { background: var(--green-soft); color: var(--green); }
+.dss-tingkat.tidak_bergerak { background: #f1f2f4; color: #55616e; }
+
+/* ------------------------------------------------ pembobotan SAW */
+
+/* Inti DSS. Tiap langkah SAW ditampilkan berurutan supaya jelas di mana
+   bobot dipakai: kriteria & bobot -> matriks X -> R -> V -> peringkat. */
+
+.dss-saw { transition: opacity 0.15s ease; }
+.dss-saw.memuat { opacity: 0.6; }
+
+.dss-langkah-kepala {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.dss-langkah-kepala h3 { font-size: 17px; }
+.dss-langkah-kepala p { max-width: 75ch; line-height: 1.7; }
+
+.dss-langkah-nomor {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.dss-hasil-saw {
+  border-left: 5px solid var(--green);
+  background: linear-gradient(120deg, var(--green-soft), var(--surface) 70%);
+}
+
+.dss-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 700;
+}
+
+.dss-hasil-judul { font-size: 22px; margin-top: 4px; letter-spacing: -0.3px; }
+
+.dss-hasil-v {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.dss-hasil-v strong {
+  font-size: 34px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+
+/* Tabel matriks: angka rata kanan dan lebar digit sama supaya kolom
+   desimal bisa dibaca turun ke bawah. */
+.dss-matriks { min-width: 0; }
+.dss-matriks td { font-variant-numeric: tabular-nums; }
+.dss-matriks thead th { vertical-align: bottom; }
+
+.dss-kepala-sub {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+  white-space: normal;
+  max-width: 16ch;
+  margin-left: auto;
+}
+
+.dss-kepala-rumus {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--brand-dark);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+.dss-matriks tfoot td {
+  padding: 12px 16px;
+  border-top: 2px solid var(--line);
+  background: #fdf8f5;
+}
+
+.dss-sel-terbaik { color: var(--green); font-weight: 700; }
+
+.dss-kolom-v { background: var(--brand-softer); }
+
+.dss-baris-juara { background: var(--green-soft); }
+
+.dss-input-bobot {
+  width: 86px;
+  padding: 7px 10px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.dss-bobot-bar {
+  height: 4px;
+  width: 86px;
+  margin: 6px 0 0 auto;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.dss-bobot-bar i {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+}
+
+.dss-teks-merah { color: var(--red); }
+
+/* --------------------------------------------------- baris skor */
+
+.dss-skor {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+  min-width: 70px;
+}
+
+.dss-skor i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--brand);
+  border-radius: 999px;
+}
+
+/* ---------------------------------------------- tabel simulasi */
+
+.dss-baris-terbaik {
+  background: var(--green-soft) !important;
+  font-weight: 700;
+}
+
+.dss-baris-sekarang {
+  background: var(--brand-soft) !important;
+}
+
+.dss-tanda {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.dss-tanda.terbaik { background: var(--green); color: #fff; }
+.dss-tanda.sekarang { background: var(--brand); color: #fff; }
+
+/* -------------------------------------------------- titik impas */
+
+.dss-meter {
+  position: relative;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.dss-meter i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--amber), var(--green));
+  transition: width 0.4s ease;
+}
+
+.dss-meter b {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------- asumsi */
+
+.dss-asumsi {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.dss-asumsi-kartu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.dss-asumsi-kartu.berubah { border-color: var(--brand); background: var(--brand-softer); }
+
+.dss-asumsi-kartu .input-baris {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.dss-asumsi-kartu input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ------------------------------------------------------- layar kecil */
+
+@media (max-width: 720px) {
+  .dss-tindakan { padding: 14px; }
+  .dss-model { flex-direction: column; gap: 8px; }
+}

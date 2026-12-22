@@ -1,0 +1,254 @@
+/* =====================================================================
+   Pusat Sistem Pakar
+
+   Tab dan kotak penjelasan memakai kelas dss-* (dss.css diimpor oleh
+   EsPage). Yang di sini khusus untuk kesimpulan, penalaran, dan peta
+   integrasi lima sistem.
+   ===================================================================== */
+
+/* ---------------------------------------------------- meter keyakinan */
+
+.es-meter-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.es-meter {
+  position: relative;
+  flex: 1;
+  min-width: 120px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  overflow: hidden;
+}
+
+.es-meter i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* Batas atas digambar samar di belakang: sejauh mana keyakinan masih
+   bisa naik kalau sisa pertanyaan dijawab "pasti ya". */
+.es-meter-batas { background: rgba(37, 99, 235, 0.15); }
+
+.es-meter-isi.nada-red { background: var(--red); }
+.es-meter-isi.nada-amber { background: var(--amber); }
+.es-meter-isi.nada-blue { background: var(--blue); }
+.es-meter-isi.nada-muted { background: var(--muted); }
+
+.es-meter-angka {
+  min-width: 42px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------- lencana */
+
+.es-lapisan,
+.es-tingkat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.es-lapisan { background: var(--brand-softer); color: var(--ink-2); border: 1px solid var(--line); }
+.es-lapisan.l-tps { background: var(--green-soft); color: var(--green); }
+.es-lapisan.l-oas { background: var(--purple-soft); color: var(--purple); }
+.es-lapisan.l-kms { background: var(--amber-soft); color: var(--amber); }
+.es-lapisan.l-mis { background: var(--blue-soft); color: var(--blue); }
+.es-lapisan.l-dss { background: var(--brand-soft); color: var(--brand-dark); }
+
+.es-tingkat.kritis { background: var(--red-soft); color: var(--red); }
+.es-tingkat.perhatian { background: var(--amber-soft); color: var(--amber); }
+.es-tingkat.info { background: var(--blue-soft); color: var(--blue); }
+
+/* --------------------------------------------------- kartu kesimpulan */
+
+.es-kesimpulan {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--muted);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.es-kesimpulan.kritis { border-left-color: var(--red); }
+.es-kesimpulan.perhatian { border-left-color: var(--amber); }
+.es-kesimpulan.info { border-left-color: var(--blue); }
+
+.es-kesimpulan-judul {
+  margin-top: 8px;
+  font-size: 17px;
+  letter-spacing: -0.3px;
+}
+
+.es-saran {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: var(--brand-softer);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.es-saran ol { padding-left: 20px; }
+
+/* ----------------------------------------------------- peta integrasi */
+
+.es-peta-sumber {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.es-peta-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 14px 8px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  opacity: 0.6;
+}
+
+.es-peta-node.menyala {
+  opacity: 1;
+  border-style: solid;
+  border-color: var(--brand);
+  background: var(--brand-softer);
+}
+
+.es-peta-ikon { font-size: 22px; }
+
+.es-peta-hitung {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brand-dark);
+}
+
+.es-peta-panah {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin: 10px 0;
+}
+
+.es-peta-mesin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: #fff;
+}
+
+.es-peta-mesin span { font-size: 26px; }
+
+@media (max-width: 720px) {
+  .es-peta-sumber { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ------------------------------------------------------------ fakta */
+
+.es-fakta {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.es-fakta.ada { border-color: var(--amber); background: var(--amber-soft); }
+
+.es-rincian {
+  margin-top: 8px;
+  padding-left: 20px;
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.8;
+}
+
+/* ------------------------------------------------------- konsultasi */
+
+.es-dugaan {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  padding: 16px;
+  font: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.es-dugaan:hover:not(:disabled) { border-color: var(--brand); transform: translateY(-2px); }
+.es-dugaan:disabled { opacity: 0.6; cursor: wait; }
+
+.es-tanya { border: 2px solid var(--brand); }
+
+.es-pilihan {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.es-pilih {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.es-pilih:hover:not(:disabled) { background: var(--brand-soft); border-color: var(--brand); }
+.es-pilih:disabled { opacity: 0.5; cursor: wait; }
+
+.es-jawaban {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.es-jawaban:last-child { border-bottom: 0; }
+
+/* ---------------------------------------------- bunyi aturan */
+
+.es-bunyi {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.es-bunyi code {
+  display: block;
+  padding: 10px 12px;
+  background: var(--brand-softer);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  white-space: normal;
+}
